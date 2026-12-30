@@ -1,0 +1,5 @@
+SALUDO DE AÑO NUEVO 2027
+
+Sube index.html y la carpeta assets a tu repositorio GitHub. En Settings > Pages selecciona Deploy from a branch, main y /(root). Comparte el enlace de GitHub Pages por WhatsApp.
+
+La página intenta iniciar la música al abrirse. Algunos navegadores móviles bloquean el autoplay; en ese caso, toca la pantalla o el botón. Incluye una interpretación instrumental sintetizada de la melodía tradicional Auld Lang Syne.
