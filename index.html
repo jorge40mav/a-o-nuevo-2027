@@ -1,34 +1,125 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b16"><title>¡Feliz Año Nuevo 2027!</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>¡Feliz Año Nuevo 2027!</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff2d0;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 5%,#26304a,#10182a 42%,#070a13);overflow-x:hidden}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.wrap{position:relative;z-index:1;max-width:850px;margin:18px auto;padding:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff2d0;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 5%,#26304a,#10182a 42%,#070a13);overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:850px;margin:18px auto;padding:12px}
 .card{text-align:center;padding:clamp(28px,6vw,65px) clamp(18px,5vw,55px);border:1px solid #d9b75d;border-radius:26px;background:linear-gradient(145deg,rgba(14,22,39,.93),rgba(6,12,25,.95));box-shadow:0 0 50px #d6a83a22}
-.kicker{font:600 12px Arial;letter-spacing:4px;color:#f8d879;text-transform:uppercase}h1{font-size:clamp(44px,10vw,88px);line-height:1;margin:22px 0;color:#ffe7a0;text-shadow:0 0 14px #f5c85b,0 0 35px #f8be4266}
-.decor{font:clamp(26px,5vw,42px) Arial;letter-spacing:8px;margin:22px 0}.year{font:700 clamp(82px,19vw,170px)/.95 Arial;letter-spacing:-7px;background:linear-gradient(#fff7ce,#f6d36d 48%,#a66a16);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 14px #ffc24155);margin:18px 0}
-.subtitle,.message{font-size:clamp(19px,3.3vw,25px);line-height:1.65;max-width:680px;margin:20px auto}.rule{height:1px;background:linear-gradient(90deg,transparent,#d9b75d,transparent);margin:30px 0}
-.wish{font-size:clamp(19px,3vw,23px);line-height:1.6;color:#f8d879;font-style:italic}.music{margin:28px auto 8px;border:1px solid #f6d477;border-radius:999px;padding:15px 24px;background:linear-gradient(135deg,#ffe9a4,#c58a2c);color:#171321;font-weight:bold;font-size:16px;cursor:pointer}
-.note,.footer{font:13px/1.5 Arial,sans-serif;color:#c9d0df}.footer{margin-top:28px;letter-spacing:1px}@media(max-width:560px){.wrap{margin:5px auto;padding:7px}.card{border-radius:20px}.kicker{letter-spacing:2px}.year{letter-spacing:-4px}}
-</style></head><body><canvas id="sky"></canvas><main class="wrap"><section class="card">
-<div class="kicker">✦ Una nueva historia comienza ✦</div><h1>¡Feliz Año Nuevo!</h1><div class="decor">🥂 ✨ 🎆 ✨ 🥂</div><div class="year">2027</div>
-<p class="subtitle">Que el nuevo año llegue cargado de luz, alegría y nuevas oportunidades.</p><div class="rule"></div>
-<p class="message">Que nunca falten la salud para seguir adelante, el amor para compartir, la familia para abrazar y la esperanza para convertir cada sueño en un nuevo comienzo.</p>
-<div class="decor">🌟 🎇 ✨ 🎇 🌟</div><p class="message">Que cada día traiga una razón para sonreír, que los desafíos se transformen en aprendizajes y que los buenos momentos se multipliquen junto a quienes más quieres.</p>
-<div class="rule"></div><p class="wish">¡Brindemos por un 2027 lleno de paz, cariño, prosperidad y momentos inolvidables!</p>
-<button class="music" id="musicBtn">♫ Toca aquí para escuchar la música</button><p class="note" id="musicNote">Melodía tradicional de Año Nuevo: Auld Lang Syne.</p>
-<div class="footer">CON LOS MEJORES DESEOS PARA TI Y LOS TUYOS · 2027</div></section></main>
-<audio id="song" src="assets/auld_lang_syne_instrumental.wav" loop preload="auto"></audio>
+.kicker{font:600 12px Arial,sans-serif;letter-spacing:4px;color:#f8d879;text-transform:uppercase}
+h1{font-size:clamp(44px,10vw,88px);line-height:1;margin:22px 0;color:#ffe7a0;text-shadow:0 0 14px #f5c85b,0 0 35px #f8be4266}
+.decor{font:clamp(26px,5vw,42px) Arial,sans-serif;letter-spacing:8px;margin:22px 0}
+.year{font:700 clamp(82px,19vw,170px)/.95 Arial,sans-serif;letter-spacing:-7px;background:linear-gradient(#fff7ce,#f6d36d 48%,#a66a16);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 14px #ffc24155);margin:18px 0}
+.subtitle,.message{font-size:clamp(19px,3.3vw,25px);line-height:1.65;max-width:680px;margin:20px auto}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#d9b75d,transparent);margin:30px 0}
+.wish{font-size:clamp(19px,3vw,23px);line-height:1.6;color:#f8d879;font-style:italic}
+.music{margin:28px auto 8px;border:1px solid #f6d477;border-radius:999px;padding:15px 24px;background:linear-gradient(135deg,#ffe9a4,#c58a2c);color:#171321;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 6px 22px #d69c3c30}
+.music:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.note,.footer{font:13px/1.5 Arial,sans-serif;color:#c9d0df}
+.footer{margin-top:28px;letter-spacing:1px}
+.music-hint{font:13px/1.5 Arial,sans-serif;color:#c9d0df;margin:8px auto 0;max-width:520px}
+@media(max-width:560px){.wrap{margin:5px auto;padding:7px}.card{border-radius:20px}.kicker{letter-spacing:2px}.year{letter-spacing:-4px}.decor{letter-spacing:4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="wrap">
+<section class="card">
+  <div class="kicker">✦ Una nueva historia comienza ✦</div>
+  <h1>¡Feliz Año Nuevo!</h1>
+  <div class="decor" aria-hidden="true">🥂 ✨ 🎆 ✨ 🥂</div>
+  <div class="year">2027</div>
+  <p class="subtitle">Que el nuevo año llegue cargado de luz, alegría y nuevas oportunidades.</p>
+  <div class="rule"></div>
+  <p class="message">Que nunca falten la salud para seguir adelante, el amor para compartir, la familia para abrazar y la esperanza para convertir cada sueño en un nuevo comienzo.</p>
+  <p class="message">Que cada día traiga una razón para sonreír, que los desafíos se transformen en aprendizajes y que los buenos momentos se multipliquen junto a quienes más quieres.</p>
+  <div class="rule"></div>
+  <p class="wish">¡Brindemos por un 2027 lleno de paz, cariño, prosperidad y momentos inolvidables!</p>
+  <button class="music" id="musicBtn" type="button">♫ Pausar música</button>
+  <p class="note" id="musicNote">♫ Tomy Rey · Música de Año Nuevo</p>
+  <p class="music-hint" id="musicHint">Si tu celular bloquea el inicio automático, toca una vez la pantalla para activar la música.</p>
+  <div class="footer">CON LOS MEJORES DESEOS PARA TI Y LOS TUYOS · 2027</div>
+</section>
+</main>
+<audio id="song" src="assets/tomy_rey_ano_nuevo_2027.mp3" preload="auto" loop playsinline></audio>
 <script>
-const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,rockets=[],sparks=[],stars=[];
-function size(){W=innerWidth;H=innerHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:90},()=>({a:Math.random()*6.28,X:Math.random()*W,Y:Math.random()*H,r:Math.random()*1.4+.3}))}addEventListener('resize',size);size();
-function launch(){rockets.push({x:Math.random()*W,y:H,tx:W*(.15+Math.random()*.7),ty:H*(.1+Math.random()*.43),v:3+Math.random()*2})}
-function boom(a,b){let h=[42,48,350,190,270][Math.floor(Math.random()*5)];for(let i=0;i<75;i++){let q=Math.random()*6.28,s=1+Math.random()*4;sparks.push({x:a,y:b,vx:Math.cos(q)*s,vy:Math.sin(q)*s,life:65+Math.random()*30,h})}}
-function draw(){x.clearRect(0,0,W,H);stars.forEach(s=>{x.globalAlpha=.25+.45*(.5+.5*Math.sin(Date.now()/700+s.a));x.fillStyle='#fff1bd';x.beginPath();x.arc(s.X,s.Y,s.r,0,7);x.fill()});x.globalAlpha=1;
-rockets.forEach((r,i)=>{let dx=r.tx-r.x,dy=r.ty-r.y,d=Math.hypot(dx,dy);r.x+=dx/d*r.v;r.y+=dy/d*r.v;x.fillStyle='#ffe6a0';x.beginPath();x.arc(r.x,r.y,2,0,7);x.fill();if(d<8){boom(r.x,r.y);rockets.splice(i,1)}});
-sparks.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.025;p.life--;x.globalAlpha=Math.max(0,p.life/90);x.fillStyle=`hsl(${p.h} 95% 67%)`;x.shadowBlur=12;x.shadowColor=x.fillStyle;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();x.shadowBlur=0;if(p.life<=0)sparks.splice(i,1)});x.globalAlpha=1;requestAnimationFrame(draw)}
-setInterval(launch,850);setTimeout(launch,300);draw();
-const a=document.getElementById('song'),b=document.getElementById('musicBtn'),n=document.getElementById('musicNote');
-async function play(){try{await a.play();b.textContent='Ⅱ Pausar música';n.textContent='♫ Sonando: Auld Lang Syne, melodía tradicional de Año Nuevo.'}catch(e){n.textContent='El navegador bloqueó el inicio automático. Toca el botón para escuchar.'}}
-b.onclick=()=>{if(a.paused)play();else{a.pause();b.textContent='♫ Reproducir música';n.textContent='Música en pausa.'}};
-document.addEventListener('pointerdown',()=>{if(a.paused)play()},{once:true});addEventListener('load',play);
-</script></body></html>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+let W=innerWidth,H=innerHeight,rockets=[],sparks=[],stars=[];
+function resize(){
+  W=innerWidth;H=innerHeight;
+  const d=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
+  canvas.style.width=W+'px';canvas.style.height=H+'px';
+  ctx.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:Math.min(115,Math.floor(W*H/8500))},()=>({x:Math.random()*W,y:Math.random()*H,r:.4+Math.random()*1.3,p:Math.random()*6.28}));
+}
+addEventListener('resize',resize);resize();
+function burst(x,y){
+  const hue=[42,48,350,190,270,25][Math.floor(Math.random()*6)];
+  const count=75+Math.floor(Math.random()*35);
+  for(let i=0;i<count;i++){
+    const a=Math.random()*Math.PI*2,s=1.1+Math.random()*4.2;
+    sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*38,max:95,hue,size:1+Math.random()*1.8});
+  }
+}
+function launch(){
+  const startX=W*(.12+Math.random()*.76),targetX=W*(.12+Math.random()*.76);
+  rockets.push({x:startX,y:H+4,tx:targetX,ty:H*(.12+Math.random()*.43),speed:3.2+Math.random()*2.2});
+}
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  const now=Date.now();
+  for(const s of stars){
+    ctx.globalAlpha=.2+.5*(.5+.5*Math.sin(now/700+s.p));
+    ctx.fillStyle='#fff1bd';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  for(let i=rockets.length-1;i>=0;i--){
+    const r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy);
+    if(dist<r.speed+3){burst(r.x,r.y);rockets.splice(i,1);continue;}
+    r.x+=dx/dist*r.speed;r.y+=dy/dist*r.speed;
+    ctx.shadowBlur=12;ctx.shadowColor='#ffe6a0';ctx.fillStyle='#fff1bd';
+    ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  }
+  for(let i=sparks.length-1;i>=0;i--){
+    const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.026;p.life--;
+    ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 96% 68%)`;
+    ctx.shadowBlur=13;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    if(p.life<=0)sparks.splice(i,1);
+  }
+  ctx.globalAlpha=1;requestAnimationFrame(frame);
+}
+setInterval(launch,760);setTimeout(launch,250);setTimeout(launch,900);frame();
+
+const audio=document.getElementById('song'),btn=document.getElementById('musicBtn');
+const note=document.getElementById('musicNote'),hint=document.getElementById('musicHint');
+let started=false;
+async function startMusic(){
+  try{
+    await audio.play();started=true;btn.textContent='Ⅱ Pausar música';
+    note.textContent='♫ Tomy Rey · Sonando para recibir el 2027';
+    hint.textContent='Disfruta la música y los fuegos artificiales. ¡Feliz Año Nuevo!';
+  }catch(err){
+    note.textContent='♫ La música está lista.';
+    hint.textContent='Tu navegador bloqueó el sonido automático. Toca una vez la pantalla para escucharlo.';
+  }
+}
+btn.addEventListener('click',async()=>{
+  if(audio.paused){await startMusic();}
+  else{audio.pause();btn.textContent='♫ Reproducir música';note.textContent='Música en pausa.';}
+});
+// Intento de reproducción automática. En móviles el navegador puede exigir un toque del usuario.
+addEventListener('load',startMusic);
+document.addEventListener('pointerdown',()=>{if(audio.paused)startMusic();},{once:true});
+document.addEventListener('keydown',()=>{if(audio.paused)startMusic();},{once:true});
+</script>
+<div class="signature" style="margin:28px 0 8px;text-align:center;color:#f4d77c;font-family:Georgia,serif;font-size:clamp(18px,3vw,24px);font-style:italic;letter-spacing:1px;text-shadow:0 0 14px rgba(255,215,120,.35);">Con cariño,<br><strong style="font-style:normal;letter-spacing:2px;">Jorge Marin V.</strong></div>
+</body>
+</html>

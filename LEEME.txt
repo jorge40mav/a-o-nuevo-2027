@@ -1,5 +1,18 @@
 SALUDO DE AÑO NUEVO 2027
 
-Sube index.html y la carpeta assets a tu repositorio GitHub. En Settings > Pages selecciona Deploy from a branch, main y /(root). Comparte el enlace de GitHub Pages por WhatsApp.
+Contenido:
+- index.html: página web lista para publicar.
+- assets/tomy_rey_ano_nuevo_2027.mp3: canción que comienza desde el segundo 20.
 
-La página intenta iniciar la música al abrirse. Algunos navegadores móviles bloquean el autoplay; en ese caso, toca la pantalla o el botón. Incluye una interpretación instrumental sintetizada de la melodía tradicional Auld Lang Syne.
+PUBLICAR EN GITHUB PAGES:
+1. Entra al repositorio a-o-nuevo-2027 en GitHub.
+2. En la pestaña Code, elige Add file > Upload files.
+3. Arrastra index.html y la carpeta assets (con el MP3 dentro).
+4. Pulsa Commit changes.
+5. En Settings > Pages, deja Deploy from a branch, main y /(root).
+6. Espera a que GitHub Pages publique los cambios.
+
+IMPORTANTE SOBRE LA MÚSICA:
+La página intenta iniciar la música automáticamente. Algunos celulares, especialmente Safari y Chrome móvil, bloquean el sonido hasta que la persona toca la pantalla. En ese caso basta un toque para activar la música; no es un error de la página.
+
+La animación de fuegos artificiales funciona automáticamente y la página se adapta a celulares.
