@@ -32,10 +32,33 @@ h1{font-size:clamp(38px,7.4vw,76px);font-weight:400;line-height:1.03;letter-spac
 @keyframes oledText{0%,100%{text-shadow:0 0 8px #fff,0 0 22px #35f5ff,0 0 42px #9b5cff}33%{text-shadow:0 0 8px #fff,0 0 22px #ff3bd4,0 0 42px #9b5cff}66%{text-shadow:0 0 8px #fff,0 0 22px #b6ff4a,0 0 42px #35f5ff}}
 @media(max-width:560px){.wrap{padding:14px 9px}.card{padding:40px 20px;border-radius:5px}.kicker{letter-spacing:3px}.year{letter-spacing:-5px}.divider{letter-spacing:2px}.footer{letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Portada de bienvenida: el primer toque inicia la música y revela el saludo */
+#introCover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,#1b2d50 0%,#080f20 58%,#02040b 100%);transition:opacity .75s ease,visibility .75s ease}
+#introCover.is-open{opacity:0;visibility:hidden;pointer-events:none}
+.intro-panel{width:min(560px,100%);padding:clamp(38px,8vw,68px) 24px;text-align:center;border:1px solid rgba(247,215,125,.75);outline:1px solid rgba(247,215,125,.16);outline-offset:8px;background:linear-gradient(145deg,rgba(18,34,61,.96),rgba(4,9,20,.98));box-shadow:0 0 65px rgba(53,245,255,.12),0 25px 90px #0009;position:relative}
+.intro-kicker{font:600 11px Arial,sans-serif;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.intro-title{font-size:clamp(34px,8vw,58px);font-weight:400;line-height:1.12;margin:24px 0 12px;color:#fff;text-shadow:0 0 16px var(--neon-cyan),0 0 34px var(--neon-pink)}
+.intro-year{font:700 clamp(58px,15vw,100px)/1 Arial,sans-serif;letter-spacing:3px;color:var(--neon-cyan);text-shadow:0 0 16px var(--neon-cyan),0 0 36px var(--neon-violet)}
+.intro-copy{font:14px/1.7 Arial,sans-serif;color:#d7ddec;margin:20px auto 28px;max-width:360px}
+#openGreeting{border:1px solid #fff0bd;padding:17px 30px;background:linear-gradient(135deg,#fff0bd,#c18a35);color:#111629;font:700 13px Arial,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 0 25px rgba(247,215,125,.3);text-transform:uppercase}
+#openGreeting:active{transform:scale(.97)}
+.intro-small{font:11px Arial,sans-serif;color:#9daac2;margin-top:18px}
+@media(prefers-reduced-motion:reduce){#introCover{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div id="introCover" role="dialog" aria-label="Abrir saludo de Año Nuevo">
+  <div class="intro-panel">
+    <div class="intro-kicker">Una noche para despedir el año</div>
+    <h2 class="intro-title">¡Hasta siempre,<br>año viejo!</h2>
+    <div class="intro-year">2026</div>
+    <p class="intro-copy">Gracias por los recuerdos y las experiencias.<br>Es momento de despedir el 2026 y recibir lo que viene.</p>
+    <button id="openGreeting" type="button">✦ &nbsp; Abrir el 2027 &nbsp; ✦</button>
+    <div class="intro-small">Presiona aquí para descubrir tu saludo de Año Nuevo</div>
+  </div>
+</div>
 <main class="wrap"><section class="card">
 <div class="kicker">Un nuevo comienzo · Nuevas oportunidades</div><div class="topline"></div>
 <h1>Feliz Año<br>Nuevo</h1>
@@ -63,11 +86,19 @@ for(let i=rockets.length-1;i>=0;i--){const r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y,
 for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.987;p.vy=p.vy*.987+.025;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 100% 68%)`;ctx.shadowBlur=18;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;if(p.life<=0)sparks.splice(i,1);}ctx.globalAlpha=1;requestAnimationFrame(frame);}
 setInterval(launch,300);setTimeout(launch,200);setTimeout(launch,700);setTimeout(launch,1300);frame();
 const audio=document.getElementById('song'),btn=document.getElementById('musicBtn'),note=document.getElementById('musicNote'),hint=document.getElementById('musicHint');
-let userStartedMusic=false;
-async function startMusic(){try{if(!userStartedMusic){userStartedMusic=true;const seekToStart=()=>{try{audio.currentTime=20;}catch(e){}};if(audio.readyState>=1)seekToStart();else audio.addEventListener('loadedmetadata',seekToStart,{once:true});}await audio.play();btn.textContent='Ⅱ  Pausar música';note.textContent='Tomy Rey · Sonando para recibir el 2027';hint.textContent='Disfruta la música y los fuegos artificiales. ¡Feliz Año Nuevo!';}catch(e){userStartedMusic=false;note.textContent='La música está lista para reproducirse.';hint.textContent='Toca el botón “Activar música” para comenzar.';}}
-btn.addEventListener('click',async()=>{if(audio.paused){await startMusic();}else{audio.pause();btn.textContent='▶  Reanudar música';note.textContent='Música en pausa.';hint.textContent='Pulsa “Reanudar música” cuando quieras continuar.';}});
-addEventListener('load',()=>{audio.play().then(()=>{btn.textContent='Ⅱ  Pausar música';note.textContent='Tomy Rey · Sonando para recibir el 2027';}).catch(()=>{note.textContent='La música está lista. Toca una vez en cualquier parte de la pantalla.';});});
-document.addEventListener('pointerdown',(event)=>{if(event.target.closest('#musicBtn'))return;if(audio.paused)startMusic();});
+let userStartedMusic=false,startingMusic=false;
+function updateMusicUI(){if(audio.paused){btn.textContent='▶  Reanudar música';note.textContent='Música en pausa.';hint.textContent='Pulsa “Reanudar música” cuando quieras continuar.';}else{btn.textContent='Ⅱ  Pausar música';note.textContent='Tomy Rey · Sonando para recibir el 2027';hint.textContent='Disfruta la música y los fuegos artificiales. ¡Feliz Año Nuevo!';}}
+function startMusic(){if(startingMusic)return Promise.resolve();if(!audio.paused)return Promise.resolve();startingMusic=true;if(!userStartedMusic){userStartedMusic=true;const seekToStart=()=>{try{audio.currentTime=20;}catch(e){}};if(audio.readyState>=1)seekToStart();else audio.addEventListener('loadedmetadata',seekToStart,{once:true});}const playPromise=audio.play();if(playPromise&&typeof playPromise.then==='function'){return playPromise.then(()=>{updateMusicUI();}).catch(()=>{userStartedMusic=false;note.textContent='La música está lista para reproducirse.';hint.textContent='Toca el botón de música para intentarlo nuevamente.';throw new Error('La reproducción fue bloqueada por el navegador.');}).finally(()=>{startingMusic=false;});}startingMusic=false;updateMusicUI();return Promise.resolve();}
+btn.addEventListener('click',(event)=>{event.stopPropagation();if(audio.paused){startMusic().catch(()=>{});}else{audio.pause();updateMusicUI();}});
+const introCover=document.getElementById('introCover'),openGreeting=document.getElementById('openGreeting');
+openGreeting.addEventListener('click',()=>{openGreeting.disabled=true;openGreeting.textContent='ABRIENDO EL 2027…';startMusic().catch(()=>{});introCover.classList.add('is-open');});
+// Iniciar directamente desde el primer gesto en cualquier lugar de la página.
+function activateFromPage(event){if(event.target===btn||btn.contains(event.target))return;if(audio.paused)startMusic();}
+document.addEventListener('pointerdown',activateFromPage,true);
+document.addEventListener('touchstart',activateFromPage,{capture:true,passive:true});
+document.addEventListener('click',activateFromPage,true);
+audio.addEventListener('play',updateMusicUI);audio.addEventListener('pause',updateMusicUI);
+addEventListener('load',()=>{const playPromise=audio.play();if(playPromise&&typeof playPromise.catch==='function')playPromise.catch(()=>{note.textContent='La música está lista. Toca una vez en cualquier parte de la pantalla.';});});
 document.addEventListener('keydown',()=>{if(audio.paused)startMusic();});
 </script>
 </body></html>
