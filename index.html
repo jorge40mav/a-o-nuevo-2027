@@ -51,7 +51,7 @@ h1{font-size:clamp(38px,7.4vw,76px);font-weight:400;line-height:1.03;letter-spac
 <div class="footer">CON LOS MEJORES DESEOS PARA TI Y LOS TUYOS</div>
 <div class="signature">Jorge Marin V.</div>
 </section></main>
-<audio id="song" src="assets/tomy_rey_ano_nuevo_2027.mp3" preload="auto" loop playsinline></audio>
+<audio id="song" src="assets/tomy_rey_ano_nuevo_2027.mp3" preload="auto" autoplay loop playsinline></audio>
 <script>
 const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W=innerWidth,H=innerHeight,rockets=[],sparks=[],stars=[];
 function resize(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(150,Math.floor(W*H/6000))},()=>({x:Math.random()*W,y:Math.random()*H,r:.45+Math.random()*1.4,p:Math.random()*6.28}));}
